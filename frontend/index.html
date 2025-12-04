@@ -5,13 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BEGINS INFOTECH | Your Trusted Talent Partner</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Tkf9e3+uS3G6H4LzN2YgR3lbA6z1KSPYLyLt15xN8WOyOrshyS0C+7Yq3pDquB1St1f7p1vP4w7/j3M0YyK3MQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <!-- Font Awesome Latest -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-integrity="sha512-SwlZODl85NVrJtAqxj/UwpLLqy1r5FUTAI6Y6cAg7h5jR/EsJgkx9Khoc2zCZdiP9ztvZFVxE6zM5xYvKfW7qw=="
-crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 <body>
@@ -20,17 +14,22 @@ crossorigin="anonymous" referrerpolicy="no-referrer" />
   <header>
     <div class="container header">
       <div class="logo">
-        <img src="images/logo.png" alt="Begins Infotech Logo">
+        <img src="images/logo5.jpg.png" alt="Begins Infotech Logo">
       </div>
-      <nav>
-        <ul>
-          <li style="font-size: 20px;"><a href="#">Home</a></li>
-          <li style="font-size: 20px;" ><a href="about.html">About </a></li>
-          <li style="font-size: 20px;"><a href="service.html">Services</a></li>
-          <li style="font-size: 20px;"><a href="career.html">Career</a></li>
-          <li style="font-size: 20px;"><a href="contact.html">Contact Us</a></li>
-        </ul>
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <nav id="mainNav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
       </nav>
+
     </div>
   </header>
 
@@ -71,28 +70,29 @@ crossorigin="anonymous" referrerpolicy="no-referrer" />
       </div>
 
       <div class="hero-right fade-in-right">
-        <!-- <img src="images/person.png" alt="HR Expert" class="person float-up"> -->
+  <div class="form-box">
+    <h3>Contact Us</h3>
 
-        <div class="form-box">
-          <h3>Contact Us</h3>
-          <form>
-            <input type="text" placeholder="Enter Your Name" class="fade-seq">
-            <input type="email" placeholder="Enter Your Email" class="fade-seq">
-            <input type="tel" placeholder="Enter Your Phone Number" class="fade-seq">
+    <!-- Note: added id="miniContactForm" and name/id on elements -->
+    <form id="miniContactForm" enctype="multipart/form-data" novalidate>
+      <input type="text" id="mini_name" name="name" placeholder="Enter Your Name" class="fade-seq" required>
+      <input type="email" id="mini_email" name="email" placeholder="Enter Your Email" class="fade-seq" required>
+      <input type="tel" id="mini_phone" name="phone" placeholder="Enter Your Phone Number" class="fade-seq">
 
-          <!-- Upload Resume -->
-        <div class="file-upload fade-seq">
-          <label>Upload Resume:</label>
-          <input type="file" accept=".pdf,.doc,.docx,.jpg,.png">
-        </div>
-
-        <!-- Note / Message -->
-        <textarea class="fade-seq" placeholder="Enter your note or message here..." rows="4"></textarea>
-          <button type="submit" class="apply-btn fade-seq">submit</button>
-        </form>
-
-        </div>
+      <!-- Upload Resume -->
+      <div class="file-upload fade-seq">
+        <label for="mini_resume">Upload Resume:</label>
+        <input type="file" id="mini_resume" name="resume" accept=".pdf,.doc,.docx,.jpg,.png">
       </div>
+
+      <!-- Note / Message -->
+      <textarea id="mini_message" name="message" class="fade-seq" placeholder="Enter your note or message here..." rows="4" required></textarea>
+
+      <button type="submit" class="apply-btn fade-seq">submit</button>
+    </form>
+  </div>
+</div>
+
     </div>
   </section>
    <!-- second section  -->
@@ -150,8 +150,8 @@ crossorigin="anonymous" referrerpolicy="no-referrer" />
       </div>
 
       <!-- subtle decorative floating icons -->
-      <img class="float-ico ico-left" src="images/chef.png" alt="" onerror="this.style.display='none'">
-      <img class="float-ico ico-right" src="images/food.png" alt="" onerror="this.style.display='none'">
+      <img class="float-ico ico-left" src="#" alt="" onerror="this.style.display='none'">
+      <img class="float-ico ico-right" src="#" alt="" onerror="this.style.display='none'">
 
     </div>
   </section>
@@ -503,6 +503,79 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+// MOBILE MENU TOGGLE
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  mainNav.classList.toggle("active");
+});
+
+// this is te backend
+
+// mini-contact.js
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('miniContactForm');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Sending...';
+
+    // Basic client validation
+    const name = document.getElementById('mini_name').value.trim();
+    const email = document.getElementById('mini_email').value.trim();
+    const message = document.getElementById('mini_message').value.trim();
+
+    if (!name || !email || !message) {
+      alert('Please fill name, email and message.');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      return;
+    }
+
+    try {
+      const fd = new FormData();
+      fd.append('name', name);
+      fd.append('email', email);
+      fd.append('phone', document.getElementById('mini_phone').value.trim());
+      fd.append('message', message);
+
+      const resumeInput = document.getElementById('mini_resume');
+      if (resumeInput && resumeInput.files[0]) {
+        fd.append('resume', resumeInput.files[0]);
+      }
+
+      // Change URL if your backend runs elsewhere or on another port
+      const res = await fetch('http://localhost:5000/api/hero-contact', {
+        method: 'POST',
+        body: fd
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.ok) {
+        alert('Thanks! Your message was sent.');
+        form.reset();
+      } else {
+        const err = (data && data.error) ? data.error : 'Failed to send message';
+        alert('Error: ' + err);
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Server/network error. Check console.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+  });
+});
+
+
 </script>
   
 </body>

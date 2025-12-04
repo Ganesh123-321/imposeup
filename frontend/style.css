@@ -25,13 +25,14 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 5%;
+  padding: 5px 5%;
 }
 
 .logo img {
-  height: 70px;
-  width: auto;
+  height: 10rem;
+  width: 10rem;
 }
+
 
 nav ul {
   list-style: none;
@@ -1580,4 +1581,47 @@ form textarea {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* ===========================
+   MOBILE MENU
+=========================== */
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  color: #11235a;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+  /* Hide desktop menu */
+  nav ul {
+    position: absolute;
+    top: 85px;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 0;
+    gap: 20px;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 999;
+  }
+
+  /* Show hamburger */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Show menu when active */
+  nav.active ul {
+    display: flex;
+  }
+
+  header .container.header {
+    justify-content: space-between;
+  }
 }
